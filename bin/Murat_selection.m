@@ -3,6 +3,8 @@ function Murat  =   Murat_selection(Murat)
 % SELECTS inputs and data
 s               =   Murat.input;
 
+minRL           =   s.minRayLengthQc;
+maxRL           =   s.maxRayLengthQc;
 FLabel          =   s.label;
 components      =   s.components;
 tresholdnoise   =   s.tresholdNoise;
@@ -124,6 +126,10 @@ for i = 1:dataFreq
     Qm_i        =   Qm(:,i);
     RZZ_i       =   RZZ(:,i);
     retain_Qc_i =   Murat_retainQc(fT,Qm_i,RZZ_i,QcM);
+
+    % Ray-length filter for Qc (applied per-ray, luntot is in km)
+    retainQcRayLen  =   luntot >= minRL & luntot <= maxRL;
+    retain_Qc_i     =   retain_Qc_i & retainQcRayLen;
 
     if ~isempty(Declust)
         
