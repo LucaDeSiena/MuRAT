@@ -55,9 +55,9 @@ sections(3)     =   sections(3)/1000;
 folderfiles = 'matfiles'; % Folder used to store interpolated and original models in .mat format
 folderfilespath =   fullfile(FLabel,folderfiles);
 
-% Make sure every output sub-folder exists. They may be missing if the
-% empty ones were already removed (e.g. when re-plotting with
-% Murat_plotMore), and savefig fails on a missing folder.
+% Make sure every output sub-folder exists. They may be missing if
+% Murat_plot is called again on a run whose empty folders were already
+% removed, and savefig fails on a missing folder.
 plotSubdirs     =   {folderfiles, 'Rays', 'Tests/PeakDelay', 'Tests/Qc', ...
     'Tests/Q', 'Results', 'Results/PeakDelay', 'Results/Qc', 'Results/Q', ...
     'Checkerboard/PD', 'Checkerboard/Qc', 'Checkerboard/Q', ...

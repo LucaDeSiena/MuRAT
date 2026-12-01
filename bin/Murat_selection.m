@@ -3,8 +3,12 @@ function Murat  =   Murat_selection(Murat)
 % SELECTS inputs and data
 s               =   Murat.input;
 
-minRL           =   s.minRayLengthQc;
-maxRL           =   s.maxRayLengthQc;
+% Ray-length limits for Qc [m]. Default to no limit, so that input files
+% written before this option was introduced keep working.
+minRL           =   0;
+maxRL           =   Inf;
+if isfield(s,'minRayLengthQc') && ~isempty(s.minRayLengthQc), minRL = s.minRayLengthQc; end
+if isfield(s,'maxRayLengthQc') && ~isempty(s.maxRayLengthQc), maxRL = s.maxRayLengthQc; end
 FLabel          =   s.label;
 components      =   s.components;
 tresholdnoise   =   s.tresholdNoise;
@@ -127,7 +131,7 @@ for i = 1:dataFreq
     RZZ_i       =   RZZ(:,i);
     retain_Qc_i =   Murat_retainQc(fT,Qm_i,RZZ_i,QcM);
 
-    % Ray-length filter for Qc (applied per-ray, luntot is in km)
+    % Ray-length filter for Qc (applied per-ray, luntot and limits in m)
     retainQcRayLen  =   luntot >= minRL & luntot <= maxRL;
     retain_Qc_i     =   retain_Qc_i & retainQcRayLen;
 
