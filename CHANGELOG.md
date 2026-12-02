@@ -8,6 +8,7 @@ Dates follow ISO 8601 (YYYY-MM-DD). Versions follow [Semantic Versioning](https:
 ## [Unreleased]
 
 ### Fixed
+- `MuRAT.m` no longer drops the *Utilities_Matlab* folders when the repository sits below a folder named `private` or a hidden folder (e.g. `/private/tmp` on macOS), which stopped runs with "Unrecognized function `fget_sac`". The exclusions now apply only inside *Utilities_Matlab* (new `Murat_utilityPaths`, test `TestUtilityPaths`).
 - Hit count (`HitC`, column 5 of the Qc and Q models and of `TXT/Qc_<f>_Hz.txt` and `TXT/Q_<f>_Hz.txt`) is now filled for Qc and Q. For Qc it counts the coda kernels whose sensitivity ellipsoid covers a cell, not the rays crossing it, so Qc values are much larger than Q values.
 - `Murat_uncertaintyNonLinear` (new in 4.1.2): NaN misfits, which occur
   when the predictions underflow to 0 for the largest trial Qc⁻¹ (late

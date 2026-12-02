@@ -20,29 +20,8 @@ addpath(fullfile(pwd,'bin'));
 
 r       =   fullfile(pwd,'Utilities_Matlab');
 
-% Split genpath into cell array of full folder paths
-parts   = strsplit(genpath(r), pathsep);
-parts   = parts(~cellfun(@isempty, parts));
-
-% Filters: exclude .git, hidden folders (start with .), and 'private'
-isBad = @(p) contains(p, [filesep '.git' filesep], 'IgnoreCase', true) ...
-           | contains(p, [filesep '.svn' filesep], 'IgnoreCase', true) ...
-           | contains(p, [filesep 'private' filesep], 'IgnoreCase', true) ...
-           | any( startsWith( split(p, filesep), '.' ) );
-
-% Keep folders that pass filter and contain at least one .m file
-keepMask = false(size(parts));
-for k = 1:numel(parts)
-    p = parts{k};
-    if ~isBad(p)
-        % fast check for .m files (not recursive)
-        if ~isempty(dir(fullfile(p,'*.m')))
-            keepMask(k) = true;
-        end
-    end
-end
-
-addList = parts(keepMask);
+% Utility folders with .m files (no hidden or 'private' folders)
+addList = Murat_utilityPaths(r);
 if ~isempty(addList)
     addpath(strjoin(addList, pathsep), '-end');
 end
