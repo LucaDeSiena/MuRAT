@@ -28,40 +28,60 @@ The file Documentation_MuRAT.pdf in this folder serves as complete documentation
 
 We recorded a Video Tutorial! Just go to the [Volcano Earth Imaging group page](https://www.lucadesiena.com), scroll down click on the video under the Murat Suite link.
 
-*System*
+*Installation*
 ------------
 
-The program works on Mac, Linux and Windows systems with MATLAB R2021b or higher (from Github Action testing).
+**Requirements.** MuRAT runs on Mac, Linux and Windows with MATLAB R2021b or higher (the tests run on R2021b with GitHub Actions). It needs the Signal Processing, Curve Fitting, Mapping, Optimization and Global Optimization Toolboxes. The Parallel Computing Toolbox is optional and makes the data and inversion steps faster.
 
-Necessary Toolboxes: Signal Processing, Curve Fitting, Mapping, Optimization and Global Optimization. The Parallel Computing Toolbox is recommended for speed.
+**Get the code.** Clone the repository, or download the ZIP of the [latest release](https://github.com/LucaDeSiena/MuRAT/releases/latest) and unzip it:
 
-Custom toolboxes not included in standard Matlab installations are also provided with the package. These are:
+```bash
+git clone https://github.com/LucaDeSiena/MuRAT.git
+cd MuRAT
+```
+
+You can also open the repository directly in MATLAB Online with the *Open in MATLAB Online* badge above; this needs a MATLAB licence that includes the toolboxes listed above.
+
+**Set the path.** Nothing needs to be compiled or installed. Run MuRAT from the repository folder: *MuRAT.m* adds the *bin* and *Utilities_Matlab* folders to the MATLAB path at every run.
+
+**Included code and data.** Two packages not included in standard MATLAB installations are provided in *Utilities_Matlab*:
 
 1. A SAC file reader (`fget_sac.m`) written from scratch by the MuRAT authors (MIT licence), producing an identical header struct to the routines originally published by Zhigang Peng at [his SAC tutorial page](http://geophysics.eas.gatech.edu/classes/SAC/). The tests read waveforms from the sample datasets included in this repository.
 2. The [Regularization Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/52-regtools?s_tid=prof_contriblnk) was created by Per Christian Hansen and available from Matlab File Exchange.
 
 Three sample datasets (Mount St. Helens, Romania, and Toba) are included and allow the user to obtain sample models. The datasets work with the three corresponding *Murat_input_.m* files that show examples of what the user can get with the code.
 
+**Check the installation.** In MATLAB, from the repository folder:
+
+```matlab
+results = runtests('Tests');
+assertSuccess(results);
+```
+
+Then run the Toba example, which takes two to three minutes on a laptop and writes its results to the *Toba* folder:
+
+```matlab
+inputFile = fullfile(pwd, 'Murat_inputToba.m'); MuRAT
+```
+
 *Instructions in a nutshell*
 ------------
 
 The current version works following these steps:
 
-1. Download or clone the package at <https://github.com/LucaDeSiena/MuRAT>.
+1. Install MuRAT (see *Installation*) and work in the repository folder.
 
-2. Work in the downloaded folder after moving it to an appropriate location on your system.
+2. Open one of the three input .m files, providing a step-by-step explanation of all inputs (*Murat_inputMSH.m*, *Murat_inputRomania.m*, or *Murat_inputToba.m*) and create your own.
 
-3. Open one of the three input .m files, providing a step-by-step explanation of all inputs (*Murat_inputMSH.m*, *Murat_inputRomania.m*, or *Murat_inputToba.m*) and create your own.
+3. Use a velocity model, storing it in the corresponding folder. A 3D model has columns [Latitude, Longitude, Altitude (meters), velocity], as in *modvMSH.txt*; a 1D model has columns [depth (km), radius (km), Vp, Vs], as in *iasp91.txt*. If you haven't one, you can use either iasp91 or LITHO1.0, included in the package.
 
-4. Use a velocity model, storing it in the corresponding folder. A 3D model has columns [Latitude, Longitude, Altitude (meters), velocity], as in *modvMSH.txt*; a 1D model has columns [depth (km), radius (km), Vp, Vs], as in *iasp91.txt*. If you haven't one, you can use either iasp91 or LITHO1.0, included in the package.
-
-5. MuRAT works with [SAC files](https://ds.iris.edu/files/sac-manual/) that must be stored in a single folder and corrected for the instrument function. The files must have populated headers. Your SAC headers get tested anyway; the result is shown in an Excel file. The code takes from the header the following fields:
+4. MuRAT works with [SAC files](https://ds.iris.edu/files/sac-manual/) that must be stored in a single folder and corrected for the instrument function. The files must have populated headers. Your SAC headers get tested anyway; the result is shown in an Excel file. The code takes from the header the following fields:
 ***a)*** The P-wave picking in the reference time of the waveform (in seconds);
 ***b)*** The coordinates of the event in degrees - beware, *the earthquake depth must be in kilometers*;
 ***c)*** The coordinates of the station - beware, *the station elevation must be in meters*;
 ***d)*** The origin time of the event (optional) in seconds.
 
-6. Run MuRAT and select the name of *Murat_input_* file desired.
+5. Run MuRAT and select the name of *Murat_input_* file desired.
 
    For headless/batch operation, pre-define the input file path and run MuRAT without the interactive file dialog:
    ```matlab
