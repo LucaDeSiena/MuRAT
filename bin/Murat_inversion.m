@@ -304,6 +304,12 @@ for k = 1:nFreq
         modvQ(rcQ_k,9,k)=   sol.Q;
 
     end
+    
+    countsQc = sum(Ac_k ~= 0, 1)';
+    modvQc(rcQc_k, 5, k) = countsQc;
+
+    countsQ = sum(A_k ~= 0, 1)';
+    modvQ(rcQ_k, 5, k) = countsQ;
 
     % --- Save outputs for this frequency ---
     modv_pd_dd          =   modvPD(:,:,k);

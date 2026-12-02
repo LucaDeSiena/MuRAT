@@ -54,7 +54,19 @@ sections(3)     =   sections(3)/1000;
 
 folderfiles = 'matfiles'; % Folder used to store interpolated and original models in .mat format
 folderfilespath =   fullfile(FLabel,folderfiles);
-mkdir(folderfilespath)
+
+% Make sure every output sub-folder exists. They may be missing if
+% Murat_plot is called again on a run whose empty folders were already
+% removed, and savefig fails on a missing folder.
+plotSubdirs     =   {folderfiles, 'Rays', 'Tests/PeakDelay', 'Tests/Qc', ...
+    'Tests/Q', 'Results', 'Results/PeakDelay', 'Results/Qc', 'Results/Q', ...
+    'Checkerboard/PD', 'Checkerboard/Qc', 'Checkerboard/Q', ...
+    'Spike/Qc', 'Spike/Q'};
+for i = 1:numel(plotSubdirs)
+    if ~isfolder(fullfile(FLabel, plotSubdirs{i}))
+        mkdir(fullfile(FLabel, plotSubdirs{i}));
+    end
+end
 
 %% PLOTS - coverage and sensitivity
 evst            =  [evstDegrees(:,1:2) -evstDegrees(:,3)/1000 ...
@@ -211,11 +223,9 @@ for k = 1:lMF(2)
         'FontWeight','bold','Color','k');
     Murat_saveFigures(peakDelaymapRed, makePath(storeFolder, FName_PDMap));
 
-    % interpolated mat output
-    FName_int       =   ['/PD_inter_' fcName '_Hz.mat'];
-    FName_not_int   =    ['/PD_not_inter_' fcName '_Hz.mat'];
-    save(strcat(folderfilespath,FName_int),'Xi','Yi','Zi','pd_inter')
-    save(strcat(folderfilespath,FName_not_int),'X','Y','Z','mPDRed')
+    % interpolated and non-interpolated mat output
+    saveModelPair(folderfilespath, 'PD', fcName, X, Y, Z, mPDRed, ...
+        'mPDRed', Xi, Yi, Zi, pd_inter, 'pd_inter');
 
     % Qc results
     storeFolder     =   fullfile('Results','Qc');
@@ -227,24 +237,23 @@ for k = 1:lMF(2)
     
     Murat_saveFigures(Qcmap, makePath(storeFolder, FName_QcMap));
         
-    % interpolated mat output
-    FName_int             =   ['/Qc_inter_' fcName '_Hz.mat'];
-    FName_not_int      =    ['/Qc_not_inter_' fcName '_Hz.mat'];
-    save(strcat(folderfilespath,FName_int),'Xi','Yi','Zi','qc_inter')
-    save(strcat(folderfilespath,FName_not_int),'X','Y','Z','mQc')
+    % interpolated and non-interpolated mat output
+    saveModelPair(folderfilespath, 'Qc', fcName, X, Y, Z, mQc, ...
+        'mQc', Xi, Yi, Zi, qc_inter, 'qc_inter');
 
     %%
     % Q results
     storeFolder     =   fullfile('Results','Q');
     FName_QMap      =   ['Q-3D_' fcName '_Hz'];
-    Qmap            =   Murat_image3D(X,Y,Z,mQ,hot,sections,evst_Q,...
-        x,y,z,divi,FName_QMap);
+    [Qmap,q_inter,~,~,~,Xi,Yi,Zi] =   Murat_image3D(X,Y,Z,mQ,hot,...
+        sections,evst_Q,x,y,z,divi,FName_QMap);
     title('Total attenuation variations','FontSize',sTitle,...
         'FontWeight','bold','Color','k');
     Murat_saveFigures(Qmap, makePath(storeFolder, FName_QMap));
 
-    FName_Q             =   ['/Q_' fcName '_Hz.mat'];
-    save(strcat(folderfilespath,FName_Q),'X','Y','Z','mQ')
+    % interpolated and non-interpolated mat output
+    saveModelPair(folderfilespath, 'Q', fcName, X, Y, Z, mQ, ...
+        'mQ', Xi, Yi, Zi, q_inter, 'q_inter');
 
     end
 
@@ -356,4 +365,35 @@ Murat_imageQcFrequency(cf, avQcFreq, sTitle, Qcf_title);
 saveFigureAsImage(makePath('Results', 'Qc_vs_frequency'));
 close all;
 
+% End of the run: remove every empty sub-folder of the output folder
+Murat_removeEmptyFolders(FLabel);
+
+end
+
+function saveModelPair(folder, prefix, fcName, X, Y, Z, V, varName, ...
+    Xi, Yi, Zi, Vi, varNameInter)
+% Saves <prefix>_not_inter_<f>_Hz.mat (inversion grid, X/Y/Z) and
+% <prefix>_inter_<f>_Hz.mat (refined grid from Murat_image3D, Xi/Yi/Zi),
+% after checking that each model really lives on its own grid.
+
+% Non-interpolated: same size as the inversion grid
+if ~isequal(size(V), size(X))
+    warning('MuRAT:matfiles', ['%s %s Hz: the non-interpolated model ' ...
+        'is not on the inversion grid.'], prefix, fcName);
+end
+% Interpolated: same size as the refined grid, different from the original
+if ~isequal(size(Vi), size(Xi)) || isequal(size(Vi), size(V))
+    warning('MuRAT:matfiles', ['%s %s Hz: the interpolated model ' ...
+        'is not on the refined grid.'], prefix, fcName);
+end
+
+notInter            =   struct('X', X, 'Y', Y, 'Z', Z);
+notInter.(varName)  =   V;
+save(fullfile(folder, [prefix '_not_inter_' fcName '_Hz.mat']), ...
+    '-struct', 'notInter');
+
+inter                   =   struct('Xi', Xi, 'Yi', Yi, 'Zi', Zi);
+inter.(varNameInter)    =   Vi;
+save(fullfile(folder, [prefix '_inter_' fcName '_Hz.mat']), ...
+    '-struct', 'inter');
 end

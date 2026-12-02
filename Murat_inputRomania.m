@@ -34,9 +34,12 @@ Murat.input.centralFrequency        =	[3 6 12 18];
 Murat.input.envelopeSmoothTime = 1;
 %[text] You can work with 1 vertical or horizontal (*1*), 2 horizontal (*2*) or three components(*3*). If using more than one component, the order *MUST BE: WE, SN, Vertical or SN, WE, Vertica*l. In this example we work with the horizontal component only.
 Murat.input.components              =	1;
-%[text] Sometimes you want to exclude waveforms depending on minimum and maximum travel times, as these data do not fullfill the theory (you generally see this after running the tests). In this case you can set minimum and maximum travel times, so that you exclude traces outside of these intervals. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.
+%[text] Sometimes you want to exclude waveforms depending on minimum and maximum travel times, as these data do not fullfill the theory (you generally see this after running the tests). In this case you can set minimum and maximum travel times, so that you exclude traces outside of these intervals. Otherwise, you can set the minimum to **0** and the maximum to **Inf**. You can exclude Qc data depending on the ray length, in **metres**. Data excluded from Qc are also excluded from Q, which only uses data that pass the Qc selection. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.
 Murat.input.mintravel               =   0.2;
 Murat.input.maxtravel               =   Inf;
+
+Murat.input.minRayLengthQc          =   0;   % m
+Murat.input.maxRayLengthQc          =   Inf;  % m
 %[text] Finally, you can opt to decluster your data events. The code will divide the inversion grid by the following factor and select the best earthquake located in the block among all others. Set it to empty if you want to opt out (**\[\]**).
 Murat.input.declustering            =	5;
 %%
@@ -118,7 +121,7 @@ Murat.input.smoothingValueQc        =   [];
 %[text] The user can set damping and smoothing parameters for Q, one value per frequency. Both are relative to the largest singular value of the inversion matrix, so the same value has the same effect for Qc and Q and across datasets: the damping adds (dampingValue·‖A‖)²·‖m‖² to the misfit, so 1 weighs model norm and data misfit equally. Values between 0.01 and 1 are a sensible range; check the L-curves or use dampingSweepValues to choose. Left empty, damping is 0.1. Small values (below about 0.1) may need more than MaximumIterations to converge, and MuRAT then prints a warning. With inversionMethod = 'Tikhonov', the smoothing value is the weight of a first-difference (gradient) regulariser on the model grid, also relative to ‖A‖; leave it empty or 0 for damping only. If smoothing is set and damping is left empty, damping is 0. For the other methods, the smoothing value is the correlation length of the model covariance.
 Murat.input.dampingValueQ           =   [];
 Murat.input.smoothingValueQ         =   [];
-%[text] % Separate damping runs; each value applies to Qc and Q at all frequencies. Enter any number of relative damping values to compare inversions; each run saves results in a separate folder. Leave [] for a normal single run with dampingValueQc and dampingValueQ. The default damping is 0.1 when dampingValueQc/Q are empty. Uncomment the line below to compare several damping values.
+%[text] % Separate damping runs; each value applies to Qc and Q at all frequencies. Enter any number of relative damping values to compare inversions; each run saves results in a separate folder. Leave \[\] for a normal single run with dampingValueQc and dampingValueQ. The default damping is 0.1 when dampingValueQc/Q are empty. Uncomment the line below to compare several damping values.
 % Murat.input.dampingSweepValues = [0.03 0.1 0.3];
 Murat.input.dampingSweepValues = [];
 %[text] ### Synthetic Testing

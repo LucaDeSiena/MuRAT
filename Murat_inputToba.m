@@ -30,9 +30,12 @@ Murat.input.centralFrequency    =   [1.5 3];
 Murat.input.envelopeSmoothTime  =   1;
 %[text] You can work with 1 vertical or horizontal (*1*), 2 horizontal (*2*) or three components(*3*). If using more than one component, the order *MUST BE: WE, SN, Vertical or SN, WE,* Vertical. Here we use three components:
 Murat.input.components              =	3;
-%[text] Sometimes you want to exclude waveforms depending on minimum and maximum travel times, as these data do not fullfill the theory (you generally see this after running the tests). In this case you can set minimum and maximum travel times, so that you exclude traces outside of these intervals. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.
+%[text] Sometimes you want to exclude waveforms depending on minimum and maximum travel times, as these data do not fullfill the theory (you generally see this after running the tests). In this case you can set minimum and maximum travel times, so that you exclude traces outside of these intervals. Otherwise, you can set the minimum to **0** and the maximum to **Inf**. You can exclude Qc data depending on the ray length, in **metres**. Data excluded from Qc are also excluded from Q, which only uses data that pass the Qc selection. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.
 Murat.input.mintravel               =   12;
 Murat.input.maxtravel               =   35;
+
+Murat.input.minRayLengthQc          =   0;   % m
+Murat.input.maxRayLengthQc          =   Inf;  % m
 %[text] Finally, you can opt to decluster your data events. The code will divide the inversion grid by the following factor and select the best earthquake located in the block among all others. Set it to empty if you want to opt out (**\[\]**).
 Murat.input.declustering            =	5;
 %%
