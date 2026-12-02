@@ -32,7 +32,7 @@ Murat.input.centralFrequency        =	[3 6 12 18];
 Murat.input.envelopeSmoothTime      =   1;
 %[text] You can work with 1 vertical or horizontal (*1*), 2 horizontal (*2*) or three components(*3*). If using more than one component, the order *MUST BE: WE, SN, Vertical or SN, WE,* Vertical. In this example we work with the vertical component only:
 Murat.input.components              =	1;
-%[text] Sometimes you want to exclude waveforms depending on minimum and maximum travel times, as these data do not fullfill the theory (you generally see this after running the tests). In this case you can set minimum and maximum travel times, so that you exclude traces outside of these intervals. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.You can exclude Qc data depending on the ray length, in **metres**. Data excluded from Qc are also excluded from Q, which only uses data that pass the Qc selection. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.
+%[text] Sometimes you want to exclude waveforms depending on minimum and maximum travel times, as these data do not fullfill the theory (you generally see this after running the tests). In this case you can set minimum and maximum travel times, so that you exclude traces outside of these intervals. Otherwise, you can set the minimum to **0** and the maximum to **Inf**. You can exclude Qc data depending on the ray length, in **metres**. Data excluded from Qc are also excluded from Q, which only uses data that pass the Qc selection. Otherwise, you can set the minimum to **0** and the maximum to **Inf**.
 Murat.input.mintravel               =   0.2;
 Murat.input.maxtravel               =   13;
 

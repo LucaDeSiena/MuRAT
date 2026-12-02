@@ -9,6 +9,12 @@ Dates follow ISO 8601 (YYYY-MM-DD). Versions follow [Semantic Versioning](https:
 
 ### Fixed
 - Hit count (`HitC`, column 5 of the Qc and Q models and of `TXT/Qc_<f>_Hz.txt` and `TXT/Q_<f>_Hz.txt`) is now filled for Qc and Q. For Qc it counts the coda kernels whose sensitivity ellipsoid covers a cell, not the rays crossing it, so Qc values are much larger than Q values.
+- `Murat_uncertaintyNonLinear` (new in 4.1.2): NaN misfits, which occur
+  when the predictions underflow to 0 for the largest trial Qc⁻¹ (late
+  coda at high frequency, f·t ≳ 1200 s·Hz), made σ NaN and then equal to
+  the grid step, giving those measurements the largest weight. They now
+  have zero probability. The Toba and Mount St. Helens examples are not
+  affected (no σ at the grid step).
 
 ### Added
 - Optional ray-length limits for Qc (`Murat.input.minRayLengthQc`, `Murat.input.maxRayLengthQc`, in metres). Data outside the limits are excluded from Qc and therefore also from Q. Defaults: `0` and `Inf` (no selection), also when the fields are missing from the input file.
