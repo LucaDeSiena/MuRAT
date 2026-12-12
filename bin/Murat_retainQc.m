@@ -4,7 +4,8 @@ function  retain_Qm_i    =  Murat_retainQc(fT,Qm_i,RZZ_i,QcM)
 % Creates all constraints for Qc inversion
 %
 % Input parameters:
-%    fT:    treshold on uncertainty
+%    fT:    fitTresholdLinear: minimum |R| ('Linearized', not R^2)
+%           or maximum uncertainty ('NonLinear', 0 = no threshold)
 %    Qm_i:  values of coda attenuation
 %    RZZ_i: |R| of the fit ('Linearized') or uncertainty ('NonLinear')
 %    QcM:   Linearized or Non Linear measurement

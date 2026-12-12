@@ -100,7 +100,17 @@ for i = 1:numel(subdirs)
 end
 
 %% Checking data
-Murat.input.listSac         =   createsList([dataDirectory '/*.sac']);
+[Murat.input.listSac,~,nonSac] =   Murat_listSac(dataDirectory);
+if isempty(Murat.input.listSac)
+    error('MuRAT:noSacFiles', ...
+        'No SAC files (*.sac or *.SAC) found in %s.', dataDirectory);
+end
+if ~isempty(nonSac)
+    warning('MuRAT:nonSacFiles', ...
+        ['%d file(s) in %s are not SAC files and are ignored ' ...
+        '(first: %s). Move them out of the data folder.'], ...
+        numel(nonSac), dataDirectory, nonSac{1});
+end
 [header,flag,sacHeader]     =...
     Murat_testData(dataDirectory,originTime,PTime,STime);
 
@@ -190,22 +200,4 @@ Murat.input.DDcoordinates         =   Murat_DDcoordinates(origin,ending,...
 Murat.input.sacHeader             =   sacHeader;
 outDirTXT               =   fullfile(FLabel,'Tests','DataHeaders.xlsx');
 writetable(header,outDirTXT);
-end
-
-%% Local helper (optimized)
-function [listWithFolder, listNoFolder] = createsList(directory)
-d                       = dir(directory);
-if isempty(d)
-    listWithFolder      = {};
-    listNoFolder        = {};
-    return
-end
-% remove hidden files (names starting with '.')
-names                   = {d.name}.';
-folders                 = {d.folder}.';
-mask                    = ~startsWith(names, '.');
-names                   = names(mask);
-folders                 = folders(mask);
-listWithFolder          = fullfile(folders, names);
-listNoFolder            = names;
 end

@@ -83,6 +83,9 @@ xp              =   xM1(1):resol2x:xM1(end);
 yp              =   yM1(1):resol2y:yM1(end);
 zp              =   zM1(1):-resol2z:zM1(end);
 
+% Warn when the propagation grid reaches beyond the velocity model
+Murat_checkVelocityCoverage(xOrC,yOrC,zOrC,xp,yp,zp);
+
 [Xq,Yq,Zq,modvProp,modvP]= Murat_rescale(xOrC,yOrC,zOrC,vOrC,xp,yp,zp);
 
 Murat_test_vel_models(FPath,FLabel,modvOriginal,modvOrC,...
