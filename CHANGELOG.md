@@ -8,6 +8,9 @@ Dates follow ISO 8601 (YYYY-MM-DD). Versions follow [Semantic Versioning](https:
 ## [Unreleased]
 
 ### Fixed
+- Data folders may now contain files other than SAC (for example a list of traces). Before, every visible file was read as SAC, and a non-SAC file stopped the checks with a misleading "array exceeds maximum array size" error. The new `Murat_listSac` keeps only files with a `.sac` extension in any case and warns (`MuRAT:nonSacFiles`) about the others. The checks and `Murat_testData` now share the same list, so headers and waveforms always match.
+- The SAC list no longer depends on the case of the extension. `Murat_checks` used the pattern `*.sac`, which on a case-sensitive file system (Linux) finds none of the `.SAC` files of the Mount St. Helens example.
+- The help text for `fitTresholdLinear` in the example input files called it a minimum R-squared. The code compares the absolute correlation coefficient |R| of the linear fit (as the manual says), so the text now says |R|: a threshold of 0.3 keeps fits with R² above 0.09. Selection and weights are unchanged.
 - `MuRAT.m` no longer drops the *Utilities_Matlab* folders when the repository sits below a folder named `private` or a hidden folder (e.g. `/private/tmp` on macOS), which stopped runs with "Unrecognized function `fget_sac`". The exclusions now apply only inside *Utilities_Matlab* (new `Murat_utilityPaths`, test `TestUtilityPaths`).
 - Hit count (`HitC`, column 5 of the Qc and Q models and of `TXT/Qc_<f>_Hz.txt` and `TXT/Q_<f>_Hz.txt`) is now filled for Qc and Q. For Qc it counts the coda kernels whose sensitivity ellipsoid covers a cell, not the rays crossing it, so Qc values are much larger than Q values.
 - `Murat_uncertaintyNonLinear` (new in 4.1.2): NaN misfits, which occur
@@ -18,6 +21,7 @@ Dates follow ISO 8601 (YYYY-MM-DD). Versions follow [Semantic Versioning](https:
   affected (no σ at the grid step).
 
 ### Added
+- Warning `MuRAT:velocityModelCoverage` when the propagation grid extends beyond a 3D velocity model by more than half a grid step (new `Murat_checkVelocityCoverage`). Those nodes take the nearest model velocity, so edge rays travel through velocities that were never defined.
 - Optional ray-length limits for Qc (`Murat.input.minRayLengthQc`, `Murat.input.maxRayLengthQc`, in metres). Data outside the limits are excluded from Qc and therefore also from Q. Defaults: `0` and `Inf` (no selection), also when the fields are missing from the input file.
 - Empty output sub-folders are removed at the end of each run (`Murat_removeEmptyFolders`).
 

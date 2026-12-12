@@ -29,7 +29,7 @@ function [muratHeader, flag, sacHeader] = ...
 %   Origin time and S-pick are optional (flagged); P-pick and all
 %   location fields are mandatory (error on missing).
 
-Names           =   createsList(folderPath);
+Names           =   Murat_listSac(folderPath);
 nFiles          =   numel(Names);
 
 Origin          =   cell(nFiles, 1);
@@ -154,25 +154,4 @@ for k = 1:numel(parts)
         return
     end
 end
-end
-
-%% -------------------------------------------------------------------------
-%  Helper: list visible files in a directory
-%  -------------------------------------------------------------------------
-function [listWithFolder, listNoFolder] = createsList(directory)
-% CREATESLIST  Return full and bare names of visible files in directory.
-
-d               =   dir(directory);
-if isempty(d)
-    listWithFolder  =   {};
-    listNoFolder    =   {};
-    return
-end
-names           =   {d.name}.';
-folders         =   {d.folder}.';
-mask            =   ~startsWith(names, '.');
-names           =   names(mask);
-folders         =   folders(mask);
-listWithFolder  =   fullfile(folders, names);
-listNoFolder    =   names;
 end
